@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>今年的我们 · 小小心愿游戏</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #ffe4ec 0%, #fff4e1 45%, #e8f3ff 100%);
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --primary: #ff9aa5;
+    --primary-dark: #ff7c8c;
+    --accent: #ffcf7d;
+    --text-main: #403036;
+    --text-sub: #8c7b80;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", "Segoe UI", sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    color: var(--text-main);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* 背景小光点 */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, transparent 60%);
+    opacity: 0.35;
+    z-index: -1;
+    filter: blur(2px);
+  }
+  body::before {
+    top: -80px;
+    right: -80px;
+  }
+  body::after {
+    bottom: -100px;
+    left: -60px;
+  }
+
+  .page {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 28px 18px 40px;
+    display: none;
+  }
+  .page.active {
+    display: block;
+    animation: fadeIn 0.45s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1, h2, h3 {
+    margin: 0 0 16px;
+    line-height: 1.3;
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    line-height: 1.8;
+    margin: 0 0 10px;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: var(--text-sub);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .heart-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .heart {
+    width: 18px;
+    height: 18px;
+    position: relative;
+    transform: translateY(1px);
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, #ff9aa5, #ff7c8c);
+    border-radius: 50%;
+  }
+  .heart::before {
+    left: 0;
+    top: 0;
+  }
+  .heart::after {
+    right: 0;
+    top: 0;
+  }
+  .heart span {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, #ff9aa5, #ff7c8c);
+    transform: rotate(45deg);
+    border-radius: 4px;
+    left: 0;
+    top: 5px;
+  }
+
+  button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 16px;
+    margin-top: 18px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(255, 140, 152, 0.35);
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s ease-out;
+  }
+
+  button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 3px 10px rgba(255, 140, 152, 0.26);
+    background: var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: #fff;
+    color: var(--primary-dark);
+    box-shadow: 0 6px 14px rgba(255, 193, 136, 0.35);
+    border: 1px solid rgba(255, 186, 121, 0.45);
+  }
+
+  .btn-small {
+    padding: 8px 14px;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+
+  .card {
+    margin-top: 16px;
+    padding: 16px 14px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    box-shadow: 0 14px 40px rgba(186, 144, 138, 0.19);
+    backdrop-filter: blur(10px);
+  }
+
+  .card-soft {
+    border-radius: 16px;
+    padding: 12px 12px;
+    background: rgba(255,255,255,0.86);
+    box-shadow: 0 10px 24px rgba(176, 156, 150, 0.16);
+  }
+
+  .achievements {
+    list-style: none;
+    padding-left: 0;
+    margin: 14px 0 0;
+  }
+  .achievements li {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.9);
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .achievements li::before {
+    content: "✨";
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    font-size: 14px;
+  }
+  .achievements li span {
+    display: block;
+    padding-left: 22px;
+  }
+
+  .small {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 12px;
+  }
+
+  .friend-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .friend-btn {
+    flex: 0 0 calc(33.33% - 6px);
+    font-size: 13px;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(255, 169, 168, 0.65);
+    color: #79464f;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 169, 168, 0.25);
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s ease-out;
+  }
+
+  .friend-btn:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 0 2px 5px rgba(226, 141, 140, 0.3);
+    background: #ffeef2;
+  }
+
+  .friend-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .friend-card-title span {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  .footer-note {
+    margin-top: 18px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--text-sub);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    padding: 4px 8px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 999px;
+    color: #b36b57;
+    margin-top: 6px;
+  }
+
+  .chip i {
+    font-style: normal;
+    font-size: 12px;
+  }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 26px; }
+    .page { padding-top: 40px; padding-bottom: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 开场页 -->
+<section class="page active" id="page-start">
+  <div class="tagline">2024 · LITTLE WISH</div>
+  <div class="heart-title">
+    <div class="heart"><span></span></div>
+    <h1>今年的我们 · 小小心愿游戏</h1>
+  </div>
+
+  <div class="card">
+    <p>这一年，本来很多时候我习惯一个人吃饭、一个人走路、一个人发呆。</p>
+    <p>后来，你们一点一点闯进来：一起聚餐、一起出游、一起拍照、一起喝酒，一起去了很多很多地方。</p>
+    <p>你们把我从一个人的世界，慢慢拉回了人间烟火，也悄悄帮我把“算了吧”的心情，换成“要不要再试试”的勇气。</p>
+    <p>这是我送给你们的小小网页游戏。</p>
+    <p>点一下开始，解锁我们今年一起打下的友情成就，然后看看——我藏在心里、想单独说给你的那句话。</p>
+  </div>
+
+  <button onclick="goPage('page-achievements')">开始游戏</button>
+  <div class="footer-note">建议戴上耳机，找一个不被打扰的小空档慢慢看。</div>
+</section>
+
+<!-- 成就页 -->
+<section class="page" id="page-achievements">
+  <div class="heart-title">
+    <div class="heart"><span></span></div>
+    <h2>今年我们一起完成的成就 ✨</h2>
+  </div>
+  <p class="small">每点一次，就会出现一条我们今年一起解锁的小成就。</p>
+
+  <ul class="achievements" id="achList"></ul>
+
+  <button id="btn-more" onclick="showNextAch()">继续解锁下一条</button>
+  <button class="btn-secondary" style="display:none" id="btn-friends" onclick="goPage('page-friends')">
+    解锁专属的那一句话
+  </button>
+
+  <div class="footer-note">全部解锁完，再去看自己的那一页，会更有感觉。</div>
+</section>
+
+<!-- 好友选择页 -->
+<section class="page" id="page-friends">
+  <div class="heart-title">
+    <div class="heart"><span></span></div>
+    <h2>你是谁呢？</h2>
+  </div>
+  <p>从下面选一个属于你的名字。也可以偷偷点点别人，看看我都在背后怎么念叨你们的。</p>
+
+  <div class="friend-list" id="friendList"></div>
+
+  <div class="card" id="friendCard" style="display:none">
+    <div class="friend-card-title">
+      <h3 id="friendName"></h3>
+      <span id="friendTag"></span>
+    </div>
+    <p id="friendMsg"></p>
+  </div>
+
+  <button class="btn-small btn-secondary" onclick="goPage('page-end')">看完啦，想听最后那一句</button>
+  <div class="footer-note">如果你发现还少了谁的名字，请提醒我补上，那说明我也还在慢慢学着好好表达。</div>
+</section>
+
+<!-- 收尾页 -->
+<section class="page" id="page-end">
+  <div class="heart-title">
+    <div class="heart"><span></span></div>
+    <h2>写给你们所有人的一小段</h2>
+  </div>
+
+  <div class="card">
+    <p>表面上看起来，我总是笑笑闹闹，好像什么都能随遇而安。但你们知道，其实我也有很多时候，是把“算了吧”“就这样吧”藏在阳光底下的小自暴自弃。</p>
+    <p>是你们，一次次把我从那些灰色的角落里拉出来：叫我一起吃饭、一起喝酒、一起出门乱走，一起拍下那些看起来普通、事后却很珍贵的照片。</p>
+    <p>因为你们，我对生活又多了一点点期待，多了一些“想认真活一活”的冲动。</p>
+    <p>新的一年，希望我们还能继续坐在同一张饭桌、走在同一条路上，继续胡说八道、随意合照，继续把普通日子堆叠成一段一段好记的时光。</p>
+    <p>也希望你们每一个人，都能被温柔对待——被工作、被生活、也被你自己，温柔地对待。</p>
+    <p style="text-align:right;margin-top:12px;">—— 来自那个被你们一点点拽出黑洞的我 💛</p>
+  </div>
+
+  <div class="card-soft">
+    <p style="font-size:14px;">如果你愿意，可以截图这一页，或者你专属的那一页，发到群里、发到朋友圈、或者悄悄存着。就当是我们今年一起通关的小小证明。</p>
+    <div class="chip">
+      <i>☁</i>
+      <span>下一个节点见面的时候，希望我们都比现在更喜欢自己一点点。</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  function goPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // 成就文案（更浪漫版）
+  const achievements = [
+    "【一起干饭成就】这一年，很多一人食变成了一整桌的碗筷和笑声。原本只是“对付一口饭”的日子，被你们变成了有主题的聚会。",
+    "【相册爆满成就】手机相册悄悄撑满：有认真摆拍的、也有完全糊掉的，每一张都在证明——这段时间，我们真的一起认真活过。",
+    "【小小旅行成就】不一定是很远的地方，但每一段路上，都有谁在开玩笑，有谁在补妆，有谁在说“下次还来”。这些画面，比目的地更重要。",
+    "【夜聊成就】有些情绪，一个人时只会越想越糟；说给你们听的时候，反而会在一阵笑声里慢慢变轻一点。",
+    "【勇气 +1 成就】我看似阳光，其实也曾经很想放弃对很多事情的期待。是你们，让我又尝试着对生活多了一些“好吧，再试试”的勇气。",
+    "【被看见成就】这一年，我在你们的镜头、聊天记录、酒杯碰撞声里，被真实地看见了一次，也真心地、好好地活了一次。"
+  ];
+
+  let achIndex = 0;
+  const achList = document.getElementById('achList');
+  const btnMore = document.getElementById('btn-more');
+  const btnFriends = document.getElementById('btn-friends');
+
+  function showNextAch() {
+    if (achIndex < achievements.length) {
+      const li = document.createElement('li');
+      const span = document.createElement('span');
+      span.textContent = achievements[achIndex];
+      li.appendChild(span);
+      achList.appendChild(li);
+      achIndex++;
+      li.style.animation = "fadeIn 0.35s ease-out";
+      if (achIndex === achievements.length) {
+        btnMore.style.display = 'none';
+        btnFriends.style.display = 'inline-block';
+      }
+    }
+  }
+  // 初始展示第一条
+  showNextAch();
+
+  // 好友专属文案 + 小标签（用于显示一句小标题）
+  const friends = {
+    "红姐": {
+      tag: "镜头里的温柔主角",
+      text: "如果今年是一本相册，你就是负责摄影和导演的人。谢谢你帮我拍了那么多照片，把我自己都不太敢看的样子，变成我舍不得删的回忆。有些瞬间，如果不是你按下快门，我可能一辈子都不会知道，原来我也可以那样好看、那样自在。"
+    },
+    "春夏": {
+      tag: "把季节变具体的人",
+      text: "有你的日子，季节都变得很具体。不只是春天和夏天，而是那天我们一起吃的那顿饭、那天一起笑到肚子痛、那天一起在路边发呆。谢谢你把“时间”变成有画面的东西，让这一年不再只是翻页的日历。"
+    },
+    "小D": {
+      tag: "漂亮又在长大的灵魂",
+      text: "对我来说，你一直是那个美丽大方、漂亮又有气质的人。从小家教严格，现在又刚好走到职业方向有点迷茫的阶段——但谁还没有迷茫过呢？在认真生活里慢慢找回自己想要的东西，本身就是一段很好的旅程。我不希望你太被上一辈的观念绑住，也不要像木偶一样按部就班地完成“既定流程”。快乐很重要，工作很重要，找到自己真正喜欢的更重要。只要方向没错，你走的每一步都会算数，也终会把你带去你该去的地方。"
+    },
+    "天份": {
+      tag: "a钱达人 · 气氛担当",
+      text: "你就是我们当中的 a 钱达人。有你在，任何场面都不那么尴尬，气氛都会柔和很多、好玩很多。你总是看起来那么忠实可靠，该站出来的时候从来不会退后半步。谢谢你在各种聚餐、出游、喝酒、玩乐的场合里，把场子撑起来，也顺便把我从一个人的世界里拉出来。"
+    },
+    "执念": {
+      tag: "不在身边但在线的人",
+      text: "虽然你现在不在南昌了，但作为红姐曾经的前饭搭子，我们真的还是会想你的。很多桌子上都应该有你一个位置，很多话题里也应该继续有你一个插嘴的点。希望哪一天又能突然在饭局现场看到你，像什么都没变一样，继续一起干饭、一起吐槽、一起把之前没说完的话补上。"
+    },
+    "天才哥": {
+      tag: "负责把事情变简单的人",
+      text: "你是那个总能帮我“修东西”的人。不只是相机，还有心情。很多我自己绕不过去的结，你总是能用很自然、很轻描淡写的方式帮我理顺。谢谢你在我犹豫、纠结、缺乏勇气的时候，帮我把世界变得没那么复杂。"
+    },
+    "文婷": {
+      tag: "静静出现的那份安心",
+      text: "谢谢你在这些琐碎的日子里出现，一起吃饭、一起拍照、一起聊那些别人不一定懂的细节。世界很吵的时候，有你一起安安静静地待一会儿，本身就是一种难得的轻松。你让很多普通时刻，多了一点温柔的质感。"
+    },
+    "V姐": {
+      tag: "“我搞得定”的气场",
+      text: "你身上有一种“我搞得定”的气场，但对我又总是温柔版本。你很能撑得住场面，却又不会让人有压力。谢谢你在我掉线、崩溃、乱七八糟的时候，还愿意包容我的不靠谱、我的混乱，让我知道我也可以被当成一个值得被照顾的大人。"
+    },
+    "桃汁": {
+      tag: "给生活加一勺粉色的人",
+      text: "光是“桃汁”这个名字，就已经很解渴。你在的时候，生活像是多了一层粉色滤镜，很多本来平平无奇的小事，都变得甜甜的、可爱的。谢谢你让我发现，原来日常也可以这么有趣，不用很隆重也可以很开心。"
+    },
+    "jojo姐": {
+      tag: "一看到就很安心的人",
+      text: "你是那种我一看到就很安心的人。你有自己的节奏，也有照顾大家的方式。谢谢你在很多时候，既照顾了大家，也顺带照顾了我，让我不再觉得自己是那个格格不入的人，而是队伍里真实存在的一份子。"
+    },
+    "蛋总": {
+      tag: "我们饮食里的定海神针",
+      text: "你的厨艺一直都很稳，人也一直很可靠。你做的生蚝可是全场一致好评，每次出去玩，只要有你在，大家对“吃什么”这件事就完全不焦虑。你就是我们出游饮食的定海神针——有你在，就有好吃的，也就更有盼头。很多快乐，其实都跟你端上来的那一盘盘好吃的有关。"
+    },
+    "小梦": {
+      tag: "温柔的引力中心",
+      text: "你真的是一个很温柔的人。细腻的内心，加上处处为他人着想的性格，不知不觉就把朋友们都凝聚在你身边。你像是一个温柔的引力场，大家愿意靠近你、跟你待在一起。但我也真的很希望，你能多照顾自己的感受。你值得先把自己放在一个重要的位置。你要开心，要快乐，要在照顾别人的同时，好好抱一抱那个总是为别人操心的小梦自己。"
+    },
+    "彬彬": {
+      tag: "不修边幅的细腻大户",
+      text: "你可是我们当中的“土豪大户”。作为 IT 男，你表面看起来有点不修边幅，但其实细腻、认真、有自己的一套逻辑。爱好洗脚这件事我已经牢牢记住了（笑）。以后别老是一个人去，大家一起去说不定更有氛围，也更放松。你这种“看起来很随意但其实很上心”的状态，很可爱，也很难得。"
+    },
+    "小微姐": {
+      tag: "把聚会变成美食节的人",
+      text: "每次你组的局都超！级！好！吃！山药火锅是我第一次吃，真的惊艳到我了，烤全羊也很好吃，直接把“聚餐幸福感”拉满。跟着你，总能吃到新东西，也总能在一桌桌美食之间，把很多情绪悄悄消化掉。很期待以后还能继续跟着你吃更多好吃的，也期待在一次次举筷之间，继续一起聊天、一起笑、一起把这一年的遗憾吃没。"
+    },
+    "阳阳": {
+      tag: "在背后捕捉光的人",
+      text: "你是我们当中的摄影达人。有你在的场合，大家永远都能美美出片。你镜头里的光，总是替别人把最自然、最不设防的那一面记下来。只是有时候，我也想提醒你：其实你自己也一直在绽放着独属于你的光芒。相信总有一天，会有人真真正正欣赏你的温柔、你的努力、你的才华。祝你爱情和事业都慢慢开花，也祝你永远不熄掉那一点点眼里的亮光。"
+    },
+    "阿澈": {
+      tag: "安静却很稳的那个人",
+      text: "你虽然话不多，但真的非常可靠。那一次我们一起把喝醉的朋友拖去酒店，现在回想起来都觉得好笑，但那一刻真的算“共患难”了（笑）。你给人的感觉一直是安静却很稳的那种力量，不抢风头，但关键时刻总在。谢谢你在那些混乱又好笑的场景里，用你的方式撑住了局面。"
+    },
+    "一米九鸟哥": {
+      tag: "外表豪放 · 内心绵软",
+      text: "下次别光顾着喝了哈哈哈，你那么大块头，喝醉的人还等着你送回去呢！虽然外表看起来很豪放，很能喝，但其实你对女孩子真的很细腻、很体贴。希望你喜欢的那位，也能慢慢感觉到你的温柔和用心。你这种“表面是大哥，内心是棉花”的组合，杀伤力真的很大，继续保持就对了。"
+    }
+  };
+
+  const friendList = document.getElementById('friendList');
+  const friendCard = document.getElementById('friendCard');
+  const friendName = document.getElementById('friendName');
+  const friendMsg = document.getElementById('friendMsg');
+  const friendTag = document.getElementById('friendTag');
+
+  // 生成朋友按钮
+  Object.keys(friends).forEach(name => {
+    const btn = document.createElement('button');
+    btn.className = 'friend-btn';
+    btn.textContent = name;
+    btn.onclick = () => showFriend(name);
+    friendList.appendChild(btn);
+  });
+
+  function showFriend(name) {
+    const data = friends[name];
+    friendName.textContent = name;
+    friendMsg.textContent = data.text;
+    friendTag.textContent = data.tag || "";
+    friendCard.style.display = 'block';
+    friendCard.style.animation = "fadeIn 0.35s ease-out";
+  }
+</script>
+</body>
+</html>
